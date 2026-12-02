@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealDeck — Sales Report Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Main Sidebar Navigation">
+      <div class="sidebar-top">
+        <div class="brand-header">
+          <a href="#report" class="brand-logo" data-view="Sales Report" aria-label="DealDeck Home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M21 7.5C19.1 5.6 16.5 4.5 13.6 4.5C7.8 4.5 3.2 9.1 3.2 14.8C3.2 20.5 7.8 25.1 13.6 25.1C16.5 25.1 19.1 24 21 22.1"
+                  stroke="#111827"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20.5 11.2C19.3 9.8 17.5 9 15.5 9C11.9 9 9 11.9 9 15.4C9 18.9 11.9 21.8 15.5 21.8C17.5 21.8 19.3 21 20.5 19.6"
+                  stroke="#3751FF"
+                  stroke-width="3.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span class="brand-name">DealDeck</span>
+          </a>
+
+          <button
+            type="button"
+            class="sidebar-close-btn"
+            id="sidebarCloseBtn"
+            aria-label="Close Sidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- MENU GROUP -->
+        <nav class="nav-group" aria-label="Menu">
+          <span class="nav-group-title">MENU</span>
+          <button type="button" class="nav-item" data-view="Dashboard">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item is-active" data-view="Sales Report">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="3" width="16" height="18" rx="2.5" />
+                <path d="M8 8h8M8 12h5M8 16h6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Report</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="Products">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </span>
+            <span>Products</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="Consumer">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="8" r="3.2" />
+                <path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" stroke-linecap="round" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M16.5 14.5c2.2.3 4 1.9 4 4.5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Consumer</span>
+          </button>
+        </nav>
+
+        <!-- FINANCIAL GROUP -->
+        <nav class="nav-group" aria-label="Financial">
+          <span class="nav-group-title">FINANCIAL</span>
+          <button type="button" class="nav-item" data-view="Transactions">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="3" width="16" height="18" rx="2.5" />
+                <path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Transactions</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="Invoices">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Invoices</span>
+          </button>
+        </nav>
+
+        <!-- TOOLS GROUP -->
+        <nav class="nav-group" aria-label="Tools">
+          <span class="nav-group-title">TOOLS</span>
+          <button type="button" class="nav-item" data-view="Settings">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 01-4 0v-.2a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 010-4h.2a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a2 2 0 014 0v.2a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1H21a2 2 0 010 4h-.2a1.6 1.6 0 00-1.4 1z" />
+              </svg>
+            </span>
+            <span>Settings</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="Feedback">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M11 4H5a2 2 0 00-2 2v13a2 2 0 002 2h13a2 2 0 002-2v-6" />
+                <path d="M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </span>
+            <span>Feedback</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="Help">
+            <span class="nav-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 12a8.5 8.5 0 01-12.4 7.5L4 21l1.5-4.6A8.5 8.5 0 1121 12z" />
+                <path d="M9.8 9.5a2.3 2.3 0 014.4.8c0 1.5-2.2 2-2.2 3.2" stroke-linecap="round" />
+                <circle cx="12" cy="16.5" r="0.8" fill="currentColor" />
+              </svg>
+            </span>
+            <span>Help</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- UPGRADE PRO DARK CARD -->
+      <div class="upgrade-card">
+        <div class="upgrade-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 018 0v4" />
+          </svg>
+        </div>
+        <h2 class="upgrade-title">Upgrade Pro</h2>
+        <p class="upgrade-desc">Discover the benefits of an upgraded account</p>
+        <button type="button" class="upgrade-btn" id="openUpgradeModal">Upgrade $30</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-panel" id="report">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="mobile-menu-trigger"
+            id="mobileMenuTrigger"
+            aria-label="Open Menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div>
+            <h1 class="page-title" id="pageTitle">Sales Report</h1>
+            <p class="page-subtitle" id="pageSubtitle">Friday, December 15th 2023</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-expandable" id="searchBox">
+            <input
+              type="search"
+              id="dashboardSearchInput"
+              placeholder="Search metrics, categories..."
+              aria-label="Search metrics"
+            />
+            <button type="button" class="icon-circle-btn" id="searchToggleBtn" aria-label="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="notif-wrap">
+            <button type="button" class="icon-circle-btn" id="notifBtn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 01-3.46 0" />
+              </svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+
+            <div class="notif-popover" id="notifPopover" role="region" aria-label="Recent Notifications">
+              <div class="notif-head">
+                <span>Notifications</span>
+                <button type="button" id="clearNotifBtn">Mark read</button>
+              </div>
+              <ul class="notif-list">
+                <li><strong>+12.4% Orders</strong> surge compared to last month.</li>
+                <li><strong>Electronic sales</strong> reached 2.487 units today.</li>
+                <li><strong>United States</strong> leads regional growth (2.417).</li>
+              </ul>
+            </div>
+          </div>
+
+          <button type="button" class="profile-chip" id="profileBtn" aria-label="User Profile">
+            <span class="avatar-circle" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="20" fill="#FDE6D8" />
+                <path d="M11 35c1.5-5.5 5-8 9-8s7.5 2.5 9 8" fill="#1E293B" />
+                <circle cx="20" cy="16" r="6" fill="#F5B895" />
+                <path d="M13 17c0-5 3-8 7-8s7 3 7 8c0 3-1 6-1 6s-1-4-6-4-6 4-6 4-1-3-1-6z" fill="#1F2430" />
+              </svg>
+            </span>
+            <span class="profile-meta">
+              <strong class="profile-name">Ferra Alexandra</strong>
+              <span class="profile-role">Admin store</span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: SALES REPORT (DEFAULT ACTIVE VIEW) -->
+      <div class="section-view is-active" id="view-Sales-Report">
+        <div class="analytics-layout">
+          <div class="primary-column">
+            <section class="kpi-grid" aria-label="Key Performance Metrics">
+              <article class="kpi-card kpi-card--primary animate-card" style="--delay: 0.04s">
+                <div class="kpi-top">
+                  <span class="kpi-icon-box kpi-icon-box--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z" />
+                      <path d="M9 8h6M9 12h4" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="trend-pill trend-pill--positive">+2.08%</span>
+                </div>
+                <p class="kpi-label">Total Sales</p>
+                <div class="kpi-bottom">
+                  <strong class="kpi-value" id="kpiTotalSales" data-format="currency" data-target="612917">
+                    $612.917
+                  </strong>
+                  <span class="kpi-subtext">Products vs last month</span>
+                </div>
+              </article>
+
+              <article class="kpi-card animate-card" style="--delay: 0.09s">
+                <div class="kpi-top">
+                  <span class="kpi-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M6 3h10l3 3v15H6V3z" />
+                      <path d="M9 9h6M9 13h6M9 17h3" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="trend-pill trend-pill--positive">+12.4%</span>
+                </div>
+                <p class="kpi-label">Total Orders</p>
+                <div class="kpi-bottom">
+                  <strong class="kpi-value" id="kpiTotalOrders" data-format="dot-number" data-target="34760">
+                    34.760
+                  </strong>
+                  <span class="kpi-subtext">Orders vs last month</span>
+                </div>
+              </article>
+
+              <article class="kpi-card animate-card" style="--delay: 0.14s">
+                <div class="kpi-top">
+                  <span class="kpi-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <circle cx="12" cy="8" r="3.5" />
+                      <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="trend-pill trend-pill--negative">-2.08%</span>
+                </div>
+                <p class="kpi-label">Visitor</p>
+                <div class="kpi-bottom">
+                  <strong class="kpi-value" id="kpiVisitor" data-format="dot-number" data-target="14987">
+                    14.987
+                  </strong>
+                  <span class="kpi-subtext">Users vs last month</span>
+                </div>
+              </article>
+
+              <article class="kpi-card animate-card" style="--delay: 0.19s">
+                <div class="kpi-top">
+                  <span class="kpi-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <rect x="2" y="6" width="13" height="10" rx="1.5" />
+                      <path d="M15 10h4l3 3v3h-7v-6z" />
+                      <circle cx="7" cy="18" r="2" />
+                      <circle cx="18" cy="18" r="2" />
+                    </svg>
+                  </span>
+                  <span class="trend-pill trend-pill--positive">+12.1%</span>
+                </div>
+                <p class="kpi-label">Total Sold Products</p>
+                <div class="kpi-bottom">
+                  <strong class="kpi-value" id="kpiSoldProducts" data-format="dot-number" data-target="12987">
+                    12.987
+                  </strong>
+                  <span class="kpi-subtext">Products vs last month</span>
+                </div>
+              </article>
+            </section>
+
+            <section class="panel-card habits-card animate-card" style="--delay: 0.24s" aria-label="Customer Habbits Chart">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Customer Habbits</h2>
+                  <p class="panel-subtitle">Track your customer habbits</p>
+                </div>
+
+                <div class="select-pill-wrap">
+                  <select id="habitsPeriodSelect" class="pill-select" aria-label="Customer Habbits Period">
+                    <option value="year" selected>This year</option>
+                    <option value="quarter">Last 6 months</option>
+                    <option value="month">This month</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="chart-legend" role="group" aria-label="Series Filter">
+                <button type="button" class="legend-btn is-active" data-series="seen">
+                  <span class="legend-dot legend-dot--gray"></span>
+                  <span>Seen product</span>
+                </button>
+                <button type="button" class="legend-btn is-active" data-series="sales">
+                  <span class="legend-dot legend-dot--blue"></span>
+                  <span>Sales</span>
+                </button>
+              </div>
+
+              <div class="habits-chart-area">
+                <div class="y-axis" aria-hidden="true">
+                  <span>60K</span>
+                  <span>40K</span>
+                  <span>20K</span>
+                  <span>10K</span>
+                  <span>0K</span>
+                </div>
+
+                <div class="bars-wrapper" id="habitsBarsContainer">
+                  <div class="chart-tooltip" id="habitsTooltip" role="status" aria-live="polite">
+                    <div class="tooltip-row">
+                      <span class="legend-dot legend-dot--gray"></span>
+                      <strong id="ttSeenVal">43.787</strong>
+                      <span>Products</span>
+                    </div>
+                    <div class="tooltip-row">
+                      <span class="legend-dot legend-dot--blue"></span>
+                      <strong id="ttSalesVal">39.784</strong>
+                      <span>Products</span>
+                    </div>
+                  </div>
+
+                  <div class="month-columns" id="monthColumns"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="secondary-column">
+            <section class="panel-card stats-ring-card animate-card" style="--delay: 0.16s" aria-label="Product Statistic">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Product Statistic</h2>
+                  <p class="panel-subtitle">Track your product sales</p>
+                </div>
+
+                <div class="select-pill-wrap">
+                  <select id="productPeriodSelect" class="pill-select" aria-label="Product Statistic Period">
+                    <option value="today" selected>Today</option>
+                    <option value="week">This week</option>
+                    <option value="month">This month</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="radial-showcase">
+                <div class="radial-svg-wrap">
+                  <svg class="radial-svg" viewBox="0 0 180 180" aria-hidden="true">
+                    <circle class="ring-track" cx="90" cy="90" r="74" />
+                    <circle
+                      class="ring-progress ring-progress--blue"
+                      id="ringElectronic"
+                      cx="90"
+                      cy="90"
+                      r="74"
+                      stroke-dasharray="465"
+                      stroke-dashoffset="465"
+                    />
+                    <circle class="ring-track" cx="90" cy="90" r="57" />
+                    <circle
+                      class="ring-progress ring-progress--gray"
+                      id="ringGames"
+                      cx="90"
+                      cy="90"
+                      r="57"
+                      stroke-dasharray="358"
+                      stroke-dashoffset="358"
+                    />
+                    <circle class="ring-track" cx="90" cy="90" r="40" />
+                    <circle
+                      class="ring-progress ring-progress--red"
+                      id="ringFurniture"
+                      cx="90"
+                      cy="90"
+                      r="40"
+                      stroke-dasharray="251"
+                      stroke-dashoffset="251"
+                    />
+                  </svg>
+                </div>
+
+                <div class="radial-summary">
+                  <strong class="radial-total" id="productTotalCount">9.829</strong>
+                  <span class="radial-caption">Products Sales</span>
+                  <span class="trend-pill trend-pill--positive" id="productTotalBadge">+5.34%</span>
+                </div>
+              </div>
+
+              <div class="category-list" id="categoryList">
+                <button type="button" class="category-row" data-cat="electronic">
+                  <span class="cat-left">
+                    <span class="cat-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M5 10l7-6 7 6v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9z" />
+                      </svg>
+                    </span>
+                    <span class="cat-name">Electronic</span>
+                  </span>
+                  <span class="cat-right">
+                    <strong class="cat-val" id="valElectronic">2.487</strong>
+                    <span class="trend-pill trend-pill--positive" id="badgeElectronic">+1.8%</span>
+                  </span>
+                </button>
+
+                <button type="button" class="category-row" data-cat="games">
+                  <span class="cat-left">
+                    <span class="cat-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="7" width="18" height="10" rx="5" />
+                        <path d="M7 12h4M9 10v4M15.5 11h.01M17.5 13h.01" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="cat-name">Games</span>
+                  </span>
+                  <span class="cat-right">
+                    <strong class="cat-val" id="valGames">1.828</strong>
+                    <span class="trend-pill trend-pill--positive" id="badgeGames">+2.3%</span>
+                  </span>
+                </button>
+
+                <button type="button" class="category-row" data-cat="furniture">
+                  <span class="cat-left">
+                    <span class="cat-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M7 4h10l2 7H5l2-7zM12 11v8M8 19h8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="cat-name">Furniture</span>
+                  </span>
+                  <span class="cat-right">
+                    <strong class="cat-val" id="valFurniture">1.463</strong>
+                    <span class="trend-pill trend-pill--negative" id="badgeFurniture">-1.04%</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel-card growth-card animate-card" style="--delay: 0.28s" aria-label="Customer Growth">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Customer Growth</h2>
+                  <p class="panel-subtitle">Track customer by locations</p>
+                </div>
+
+                <div class="select-pill-wrap">
+                  <select id="growthPeriodSelect" class="pill-select" aria-label="Customer Growth Period">
+                    <option value="today" selected>Today</option>
+                    <option value="week">This week</option>
+                    <option value="year">This year</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="growth-body">
+                <div class="bubble-cluster" aria-label="Regional Customer Bubbles">
+                  <button type="button" class="bubble b-us is-selected" data-country="United States" id="bubbleUS">
+                    2.417
+                  </button>
+                  <button type="button" class="bubble b-de" data-country="Germany" id="bubbleDE">
+                    2.281
+                  </button>
+                  <button type="button" class="bubble b-au" data-country="Australia" id="bubbleAU">
+                    812
+                  </button>
+                  <button type="button" class="bubble b-fr" data-country="France" id="bubbleFR">
+                    287
+                  </button>
+                </div>
+
+                <div class="country-list" id="countryList">
+                  <button type="button" class="country-row is-selected" data-country="United States">
+                    <span class="flag-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" fill="#FFFFFF" />
+                        <path d="M0 2h24v3H0zm0 6h24v3H0zm0 6h24v3H0zm0 6h24v3H0z" fill="#DC2626" />
+                        <rect width="12" height="12" fill="#1D4ED8" />
+                      </svg>
+                    </span>
+                    <span class="country-name">United States</span>
+                  </button>
+
+                  <button type="button" class="country-row" data-country="Germany">
+                    <span class="flag-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="8" y="0" fill="#111827" />
+                        <rect width="24" height="8" y="8" fill="#DC2626" />
+                        <rect width="24" height="8" y="16" fill="#FACC15" />
+                      </svg>
+                    </span>
+                    <span class="country-name">Germany</span>
+                  </button>
+
+                  <button type="button" class="country-row" data-country="Australia">
+                    <span class="flag-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" fill="#1E3A8A" />
+                        <path d="M0 5h12v2H0zM5 0h2v12H5z" fill="#FFFFFF" />
+                        <circle cx="17" cy="7" r="1.4" fill="#FFFFFF" />
+                        <circle cx="18" cy="16" r="1.8" fill="#FFFFFF" />
+                        <circle cx="13" cy="14" r="1.2" fill="#FFFFFF" />
+                      </svg>
+                    </span>
+                    <span class="country-name">Australia</span>
+                  </button>
+
+                  <button type="button" class="country-row" data-country="France">
+                    <span class="flag-circle" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="8" height="24" x="0" fill="#1D4ED8" />
+                        <rect width="8" height="24" x="8" fill="#FFFFFF" />
+                        <rect width="8" height="24" x="16" fill="#DC2626" />
+                      </svg>
+                    </span>
+                    <span class="country-name">France</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC FULL CONTENT CONTAINER FOR ALL OTHER SECTIONS -->
+      <div class="section-view" id="view-Dynamic-Section" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- UPGRADE PRO MODAL -->
+  <div class="modal-backdrop" id="upgradeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-pill">DEALDECK PRO</span>
+        <button type="button" class="modal-close" id="closeUpgradeModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <h3 class="modal-heading" id="upgradeModalTitle">Upgrade to DealDeck Pro</h3>
+      <p class="modal-text">
+        Unlock unlimited automated sales exports, multi-store cohorts, and real-time regional customer alerts for <strong>$30/month</strong>.
+      </p>
+      <ul class="modal-perks">
+        <li>Real-time CSV &amp; PDF executive reporting</li>
+        <li>Unlimited product &amp; regional segments</li>
+        <li>Priority 24/7 store analytics support</li>
+      </ul>
+      <div class="modal-footer">
+        <button type="button" class="upgrade-btn upgrade-btn--full" id="confirmUpgradeBtn">
+          Activate Pro ($30/mo)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
